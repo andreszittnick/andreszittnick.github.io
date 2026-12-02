@@ -1,0 +1,1 @@
+import{t as e}from"./gsap.Dm7UF3sG.js";import{t}from"./ScrollTrigger.PHyRlFVX.js";e.registerPlugin(t),e.matchMedia().add(`(prefers-reduced-motion: no-preference)`,()=>{e.fromTo(`.manifesto .word`,{opacity:.18},{opacity:1,stagger:.05,ease:`none`,scrollTrigger:{trigger:`.manifesto .scrub`,start:`top 80%`,end:`bottom 50%`,scrub:!0}})});

@@ -1,0 +1,1 @@
+import{t as e}from"./gsap.Dm7UF3sG.js";import{t}from"./ScrollTrigger.PHyRlFVX.js";e.registerPlugin(t),e.matchMedia().add(`(prefers-reduced-motion: no-preference)`,()=>{e.fromTo(`.studio-img > *`,{scale:1.12},{scale:1,ease:`none`,scrollTrigger:{trigger:`.studio-img`,start:`top bottom`,end:`bottom top`,scrub:!0}})});

@@ -1,0 +1,29 @@
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Weiterleitungen alte Seite -> neue Struktur
+RedirectMatch 301 ^/index\.html$ /
+RedirectMatch 301 ^/tattoo-piercing_tattoos\.html$ /tattoos/
+RedirectMatch 301 ^/tattoo-piercing_fantasy-ralf\.html$ /tattoos/fantasy/
+RedirectMatch 301 ^/tattoo-piercing_tribal-ralf\.html$ /tattoos/tribal/
+RedirectMatch 301 ^/tattoo-piercing_comic-(ralf|sandra)\.html$ /tattoos/comic/
+RedirectMatch 301 ^/tattoo-piercing_blumen-tiere-(ralf|sandra)\.html$ /tattoos/tiere-und-blumen/
+RedirectMatch 301 ^/tattoo-piercing_schriften-sandra\.html$ /tattoos/schriften/
+RedirectMatch 301 ^/tattoo-piercing_new-old-sandra\.html$ /tattoos/old-und-new-school/
+RedirectMatch 301 ^/tattoo-piercing_coverup-(ralf|sandra)\.html$ /tattoos/cover-ups/
+RedirectMatch 301 ^/tattoo-piercing_verschiedene-(ralf|sandra)\.html$ /tattoos/verschiedenes/
+RedirectMatch 301 ^/tattoo-piercing_piercing\.html$ /piercing/
+RedirectMatch 301 ^/tattoo-piercing_unser-team\.html$ /ueber-uns/
+RedirectMatch 301 ^/tattoo-piercing_faq\.html$ /faq/
+RedirectMatch 301 ^/tattoo-piercing_kontakt\.html$ /kontakt/
+RedirectMatch 301 ^/tattoo-piercing_impressum\.html$ /impressum/
+RedirectMatch 301 ^/tattoo-piercing_datenschutzerklaerung\.html$ /datenschutz/
+RedirectMatch 301 ^/tattoo-piercing_(feedback|sitemap|fetish-outfit-streetwear)\.html$ /
